@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Luxury Real Estate Color Palette - BIR Logo Colors */
+    --background: 0 0% 100%;
+    --foreground: 212 12% 51%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 212 12% 51%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 212 12% 51%;
+
+    /* BIR Gray-Blue #748092 - primary brand color */
+    --primary: 212 12% 51%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 212 12% 65%;
+    --primary-dark: 212 15% 40%;
+    
+    /* BIR Blue #3b6299 - accent color */
+    --accent: 216 45% 42%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 216 40% 55%;
+    --accent-dark: 216 50% 32%;
+
+    /* Soft neutrals */
+    --secondary: 210 20% 95%;
+    --secondary-foreground: 212 12% 51%;
+
+    --muted: 210 15% 92%;
+    --muted-foreground: 212 10% 55%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 212 12% 51%;
+
+    --radius: 0.75rem;
+
+    /* Luxury gradients - Updated with BIR colors */
+    --gradient-primary: linear-gradient(135deg, hsl(212 12% 51%), hsl(212 15% 40%));
+    --gradient-accent: linear-gradient(135deg, hsl(216 45% 42%), hsl(216 50% 32%));
+    --gradient-overlay: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.3));
+    
+    /* Elegant shadows - Updated with new colors */
+    --shadow-elegant: 0 10px 40px -10px hsl(212 12% 51% / 0.2);
+    --shadow-hover: 0 20px 60px -15px hsl(212 12% 51% / 0.3);
+    --shadow-blue: 0 8px 30px -8px hsl(216 45% 42% / 0.4);
+    
+    /* Smooth transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 15%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 15%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Gray-blue lighter in dark mode */
+    --primary: 212 12% 65%;
+    --primary-foreground: 0 0% 10%;
+    --primary-light: 212 10% 75%;
+
+    /* BIR Blue brighter in dark mode */
+    --accent: 216 40% 55%;
+    --accent-foreground: 0 0% 95%;
+    --accent-light: 216 35% 65%;
+
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 60%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 212 12% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  /* Use elegant Marcellus font for all headings - similar to Optima */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .gradient-overlay {
+    background: var(--gradient-overlay);
+  }
+  
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+  
+  .shadow-hover {
+    box-shadow: var(--shadow-hover);
+  }
+  
+  .shadow-blue {
+    box-shadow: var(--shadow-blue);
+  }
+  
+  /* Keep shadow-gold alias for backwards compatibility */
+  .shadow-gold {
+    box-shadow: var(--shadow-blue);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .transition-fast {
+    transition: var(--transition-fast);
+  }
+}
